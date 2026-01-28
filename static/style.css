@@ -1,0 +1,287 @@
+/* ================================
+   GLOBAL RESET
+================================ */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Poppins",sans-serif;
+}
+
+/* ================================
+   BODY
+================================ */
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#e6dcff,#f6efff);
+}
+
+/* ================================
+   TOGGLE (CSS ONLY)
+================================ */
+#toggle{
+  display:none;
+}
+
+/* ================================
+   MAIN CARD
+================================ */
+.card{
+  width:1100px;
+  max-width:95%;
+  height:550px;
+  display:flex;
+  border-radius:22px;
+  overflow:hidden;
+  background:transparent;              /* 🔥 FIX */
+  box-shadow:0 30px 60px rgba(0,0,0,.25);
+}
+
+/* ================================
+   LEFT IMAGE AREA
+================================ */
+.image-area{
+  width:55%;
+  height:100%;
+  position:relative;
+  overflow:hidden;
+  flex-shrink:0;
+  z-index:1;                           /* 🔥 FIX */
+}
+
+/* ALL IMAGES */
+.image-area img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* BACKGROUND IMAGE */
+.bg{
+  z-index:1;
+}
+
+/* OVERLAY IMAGE */
+.overlay{
+  z-index:2;
+  opacity:1;                           /* 🔥 FIX */
+  transition:transform .9s cubic-bezier(.77,0,.18,1);
+}
+
+/* OVERLAY SLIDE */
+#toggle:checked ~ .card .overlay{
+  transform:translateX(-100%);
+}
+
+/* ================================
+   RIGHT PANEL
+================================ */
+.panel{
+  width:45%;
+  height:100%;
+  position:relative;
+  overflow:hidden;
+  background:#fff;
+  flex-shrink:0;
+  z-index:2;                           /* 🔥 FIX */
+}
+
+/* ================================
+   SIDE IMAGE (SLIDE IN)
+================================ */
+.side-image{
+  position:absolute;
+  inset:0;
+  transform:translateX(100%);
+  transition:transform .9s cubic-bezier(.77,0,.18,1);
+  z-index:1;
+}
+
+.side-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* SIDE IMAGE SLIDE */
+#toggle:checked ~ .card .side-image{
+  transform:translateX(0);
+}
+
+/* ================================
+   CONTENT AREA
+================================ */
+.content{
+  position:relative;
+  z-index:2;
+  height:100%;
+}
+
+/* BOTH SCREENS */
+.welcome,
+.login{
+  position:absolute;
+  inset:0;
+  padding:70px 50px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  transition:all .8s cubic-bezier(.77,0,.18,1);
+}
+
+/* ================================
+   WELCOME SCREEN
+================================ */
+.welcome h1{
+  font-size:36px;
+  color:#7a1fa2;
+}
+
+.welcome p{
+  margin:15px 0 30px;
+  color:#555;
+}
+
+.btn{
+  padding:12px 34px;
+  background:#7a1fa2;
+  color:#fff;
+  border-radius:30px;
+  width:fit-content;
+  cursor:pointer;
+}
+
+/* ================================
+   LOGIN SCREEN
+================================ */
+.login{
+  transform:translateX(100%);
+  opacity:0;
+}
+
+.login h2{
+  margin-bottom:25px;
+}
+
+.login input{
+  padding:12px;
+  margin-bottom:15px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  outline:none;
+}
+
+.login button{
+  padding:12px;
+  border:none;
+  border-radius:25px;
+  background:#7a1fa2;
+  color:#fff;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.back{
+  margin-top:15px;
+  color:#7a1fa2;
+  cursor:pointer;
+}
+
+/* ================================
+   TOGGLE ANIMATIONS
+================================ */
+#toggle:checked ~ .card .welcome{
+  transform:translateX(-100%);
+  opacity:0;
+}
+
+#toggle:checked ~ .card .login{
+  transform:translateX(0);
+  opacity:1;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+@media(max-width:900px){
+  .card{
+    flex-direction:column;
+    height:auto;
+  }
+
+  .image-area{
+    width:100%;
+    height:240px;
+  }
+
+  .panel{
+    width:100%;
+    height:380px;
+  }
+}
+
+/* ================================
+FIX: LOGIN FORM LAYOUT
+================================ */
+.login form{
+  display:flex;
+  flex-direction:column;
+  width:100%;
+}
+
+.login input{
+  width:100%;
+  padding:14px;
+  margin-bottom:16px;
+  border-radius:10px;
+  border:1px solid #ddd;
+  font-size:14px;
+}
+
+.login input:focus{
+  border-color:#7a1fa2;
+}
+
+/* BUTTON ALIGN */
+.login button{
+  width:160px;
+  margin-top:5px;
+}
+
+/* ================================
+FIX: BACK BUTTON
+================================ */
+.back{
+  margin-top:18px;
+  color:#7a1fa2;
+  font-weight:600;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  transition:0.3s;
+}
+
+.back:hover{
+  transform:translateX(-4px);
+  color:#4a0d6d;
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  background:
+    radial-gradient(circle at top left, rgba(199, 93, 218, 0.45), transparent 45%),
+    radial-gradient(circle at bottom right, rgba(217, 97, 137, 0.45), transparent 45%),
+    linear-gradient(135deg, #b176ba, #a8687d);
+
+  background-attachment: fixed;
+}

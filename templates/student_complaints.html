@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Complaints</title>
+
+    <!-- Same style as mess menu -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='complaints.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>HostelHub</h2>
+        <a href="/student/home">🏠 Home</a>
+        <a href="/student/rooms">🏢 Rooms</a>
+        <a href="/student/mess">🍽 Mess Menu</a>
+        <a href="/student/fees">💰 Fees</a>
+        <a href="/student/complaints" class="active">📝 Complaints</a>
+        <a href="/student/messages">💬 Messages</a>
+         <a href="/student/announcements" >📢 Announcements</a>
+        <a class="logout" href="{{ url_for('logout') }}">🚪 Logout</a>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <div class="topbar">
+            <h2>Complaints</h2>
+        </div>
+
+        <!-- SUBMIT COMPLAINT -->
+        <div class="card">
+            <h3>Submit a Complaint</h3>
+
+            <textarea id="complaint"
+                placeholder="Type your complaint here..."
+                style="width:100%; height:100px; padding:10px;"></textarea>
+
+            <br><br>
+            <button onclick="submitComplaint()">Submit</button>
+
+            <p id="msg"></p>
+        </div>
+
+        <!-- VIEW ALL COMPLAINTS -->
+        <div class="section">
+            <h3>All Complaints</h3>
+
+            {% for c in complaints %}
+                <div class="card">
+                    <p><b>{{ c.student_name }}</b></p>
+                    <p>{{ c.complaint_text }}</p>
+                    <p>Status: {{ c.status }}</p>
+                    <small>{{ c.created_at }}</small>
+                </div>
+            {% else %}
+                <p>No complaints yet</p>
+            {% endfor %}
+        </div>
+
+    </div>
+</div>
+
+<!-- 🔑 THIS JS IS IMPORTANT -->
+<script>
+function submitComplaint() {
+    const text = document.getElementById("complaint").value;
+
+    if (!text.trim()) {
+        document.getElementById("msg").innerText = "Complaint cannot be empty";
+        return;
+    }
+
+    fetch("/student/complaints", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ complaint: text })
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("msg").innerText = data.message;
+        document.getElementById("complaint").value = "";
+        location.reload(); // refresh to show new complaint
+    })
+    .catch(() => {
+        document.getElementById("msg").innerText = "Error submitting complaint";
+    });
+}
+</script>
+
+</body>
+</html>

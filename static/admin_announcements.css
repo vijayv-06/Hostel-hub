@@ -1,0 +1,291 @@
+/* ================================
+   GLOBAL
+================================ */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Poppins",sans-serif;
+}
+
+body{
+  background:#f6f1ff;
+  color:#1f2937;
+  overflow-x:hidden;
+}
+
+/* ================================
+   DASHBOARD
+================================ */
+.dashboard{
+  display:flex;
+  min-height:100vh;
+  width:100%;
+}
+
+/* ================================
+   SIDEBAR (COMMON – DO NOT TOUCH)
+================================ */
+.sidebar{
+  width:280px;
+  min-height:100vh;
+  background:linear-gradient(180deg,#8b5cf6,#d946ef);
+  padding:28px 22px;
+  display:flex;
+  flex-direction:column;
+  flex-shrink:0;
+}
+
+.sidebar h2{
+  color:#fff;
+  font-size:22px;
+  font-weight:700;
+  margin-bottom:34px;
+}
+
+.sidebar a{
+  text-decoration:none;
+  color:#f5ebff;
+  padding:12px 16px;
+  border-radius:12px;
+  margin-bottom:10px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  transition:0.25s ease;
+}
+
+.sidebar a:hover{
+  background:rgba(255,255,255,0.18);
+}
+
+.sidebar a.active{
+  background:rgba(255,255,255,0.28);
+  font-weight:600;
+}
+
+.sidebar .logout{
+  margin-top:auto;
+  background:rgba(0,0,0,0.25);
+}
+
+/* ================================
+   MAIN
+================================ */
+.main{
+  flex:1;
+  padding:28px 32px;
+  min-width:0;
+}
+
+/* ================================
+   TOP BAR
+================================ */
+.topbar{
+  background:#ffffff;
+  padding:20px 26px;
+  border-radius:22px;
+  box-shadow:0 16px 36px rgba(140,90,220,0.18);
+  margin-bottom:26px;
+}
+
+.topbar h2{
+  font-size:24px;
+  font-weight:700;
+  color:#3b0764;
+}
+
+/* ================================
+   CARD (NEW ANNOUNCEMENT)
+================================ */
+.card{
+  background:#ffffff;
+  padding:24px;
+  border-radius:26px;
+  box-shadow:0 18px 40px rgba(140,90,220,0.18);
+  margin-bottom:30px;
+}
+
+.card h3{
+  font-size:18px;
+  font-weight:700;
+  color:#4c1d95;
+  margin-bottom:16px;
+}
+
+/* ================================
+   ANNOUNCE FORM
+================================ */
+.announce-form{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.announce-form input,
+.announce-form textarea{
+  padding:14px 16px;
+  border-radius:14px;
+  border:1px solid #e5e7eb;
+  outline:none;
+  font-size:14px;
+}
+
+.announce-form textarea{
+  min-height:110px;
+  resize:none;
+}
+
+.announce-form button{
+  align-self:flex-start;
+  padding:12px 26px;
+  border:none;
+  border-radius:18px;
+  background:linear-gradient(90deg,#8b5cf6,#ec4899);
+  color:#fff;
+  font-weight:700;
+  cursor:pointer;
+}
+
+/* ================================
+   ANNOUNCEMENT LIST
+================================ */
+.list-section{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:22px;
+}
+
+.announce-card{
+  background:#ffffff;
+  padding:20px;
+  border-radius:22px;
+  box-shadow:0 14px 30px rgba(140,90,220,0.18);
+}
+
+.announce-card h4{
+  font-size:16px;
+  font-weight:700;
+  color:#4c1d95;
+  margin-bottom:8px;
+}
+
+.announce-card p{
+  font-size:14px;
+  color:#374151;
+  margin-bottom:14px;
+  line-height:1.5;
+}
+
+.announce-meta{
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  color:#6b7280;
+  margin-bottom:12px;
+}
+
+.likes{
+  color:#7c3aed;
+  font-weight:600;
+}
+
+/* View likes button */
+.view-btn{
+  display:inline-block;
+  padding:8px 16px;
+  border-radius:14px;
+  background:#ede9fe;
+  color:#4c1d95;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:600;
+}
+
+/* ================================
+   EMPTY TEXT
+================================ */
+.empty{
+  color:#6b7280;
+  font-size:14px;
+}
+
+/* ================================
+   LIKES PAGE
+================================ */
+.likes-page{
+  background:#ffffff;
+  padding:24px;
+  border-radius:26px;
+  box-shadow:0 18px 40px rgba(140,90,220,0.18);
+}
+
+/* Back link */
+.back-link{
+  display:inline-block;
+  margin-bottom:18px;
+  text-decoration:none;
+  color:#7c3aed;
+  font-weight:600;
+}
+
+/* ================================
+   LIKES TABLE
+================================ */
+.likes-table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0 12px;
+}
+
+.likes-table thead th{
+  text-align:left;
+  font-size:13px;
+  color:#6b21a8;
+  padding:10px;
+}
+
+.likes-table tbody tr{
+  background:#faf5ff;
+  border-radius:18px;
+}
+
+.likes-table td{
+  padding:12px;
+  font-size:14px;
+}
+
+.likes-table .name{
+  font-weight:600;
+  color:#4c1d95;
+}
+
+.likes-table .time{
+  color:#6b7280;
+  font-size:13px;
+}
+
+/* ================================
+   NO LIKES
+================================ */
+.no-likes{
+  color:#6b7280;
+  font-size:14px;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+@media(max-width:900px){
+  .sidebar{
+    width:240px;
+  }
+
+  .main{
+    padding:20px;
+  }
+
+  .list-section{
+    grid-template-columns:1fr;
+  }
+}

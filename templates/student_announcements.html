@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student | Announcements</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='student_announcements.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+     <div class="sidebar">
+        <h2>HostelHub</h2>
+        <a href="/student/home">🏠 Home</a>
+        <a href="/student/rooms">🏢 Rooms</a>
+        <a href="/student/mess">🍽 Mess Menu</a>
+        <a href="/student/fees">💰 Fees</a>
+        <a href="/student/complaints" >📝 Complaints</a>
+        <a href="/student/messages">💬 Messages</a>
+         <a href="/student/announcements" class="active">📢 Announcements</a>
+        <a class="logout" href="{{ url_for('logout') }}">🚪 Logout</a>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <div class="topbar">
+            <h2>📢 Announcements</h2>
+        </div>
+
+        <!-- ANNOUNCEMENTS LIST -->
+        <div class="list-section">
+
+            {% for a in announcements %}
+            <div class="announce-card">
+
+                <h3>{{ a.title }}</h3>
+                <p>{{ a.message }}</p>
+
+                <div class="announce-meta">
+                    <span>🕒 {{ a.created_at }}</span>
+                    <span class="likes">👍 {{ a.likes }}</span>
+                </div>
+
+                <!-- LIKE / UNLIKE -->
+                <div class="like-action">
+
+                    {% if a.liked %}
+                        <!-- 👎 UNLIKE -->
+                        <form method="POST"
+                              action="{{ url_for('unlike_announcement', announcement_id=a.id) }}">
+                            <button class="unlike-btn" type="submit">
+                                👍 Liked
+                            </button>
+                        </form>
+                    {% else %}
+                        <!-- 👍 LIKE -->
+                        <form method="POST"
+                              action="{{ url_for('like_announcement', announcement_id=a.id) }}">
+                            <button class="like-btn" type="submit">
+                                👍 Like
+                            </button>
+                        </form>
+                    {% endif %}
+
+                </div>
+
+            </div>
+            {% else %}
+                <p class="empty">No announcements available</p>
+            {% endfor %}
+
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

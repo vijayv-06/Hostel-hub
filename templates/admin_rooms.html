@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin | Rooms</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin_rooms.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>HostelHub</h2>
+
+        <a href="/admin/home">🏠 Home</a>
+        <a href="/admin/students">🧑‍🎓 Students</a>
+        <a href="/admin/rooms" class="active">🏢 Rooms</a>
+        <a href="/admin/mess">🍽 Mess Menu</a>
+        <a href="/admin/fees">💰 Fees</a>
+        <a href="/admin/attendance">📊 Attendance</a>
+        <a href="/admin/complaints">📝 Complaints</a>
+        <a href="/admin/messages">💬 Messages</a>
+         <a href="/admin/announcements" >📢 Announcements</a>
+        <a href="{{ url_for('logout') }}" class="logout">🚪 Logout</a>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <div class="topbar">
+            <h2>Rooms Status</h2>
+
+            <!-- SEARCH -->
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="roomSearch"
+                    placeholder="Search Room No "
+                    onkeyup="filterRooms()"
+                >
+            </div>
+        </div>
+
+        <!-- 🔴 OCCUPIED ROOMS -->
+        <h3 class="section-title">🔴 Occupied Rooms</h3>
+        <div class="room-grid">
+            {% for r in rooms %}
+                {% if r.status == 'OCCUPIED' %}
+                <div class="room-card occupied" data-room="{{ r.room_no }}">
+                    <h3>Room {{ r.room_no }}</h3>
+                    <p><b>Capacity:</b> {{ r.capacity }}</p>
+                    <p><b>Occupied:</b> {{ r.occupied }}</p>
+                    <span class="status occupied">OCCUPIED</span>
+                </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        <!-- 🟠 PARTIAL ROOMS -->
+        <h3 class="section-title">🟠 Partially Filled Rooms</h3>
+        <div class="room-grid">
+            {% for r in rooms %}
+                {% if r.status == 'PARTIAL' %}
+                <div class="room-card partial" data-room="{{ r.room_no }}">
+                    <h3>Room {{ r.room_no }}</h3>
+                    <p><b>Capacity:</b> {{ r.capacity }}</p>
+                    <p><b>Occupied:</b> {{ r.occupied }}</p>
+                    <span class="status partial">PARTIAL</span>
+                </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        <!-- 🟢 VACANT ROOMS -->
+        <h3 class="section-title">🟢 Vacant Rooms</h3>
+        <div class="room-grid">
+            {% for r in rooms %}
+                {% if r.status == 'VACANT' %}
+                <div class="room-card vacant" data-room="{{ r.room_no }}">
+                    <h3>Room {{ r.room_no }}</h3>
+                    <p><b>Capacity:</b> {{ r.capacity }}</p>
+                    <p><b>Occupied:</b> {{ r.occupied }}</p>
+                    <span class="status vacant">VACANT</span>
+                </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+    </div>
+</div>
+
+<!-- 🔍 SEARCH SCRIPT -->
+<script>
+function filterRooms() {
+    const input = document.getElementById("roomSearch").value.toLowerCase();
+    const cards = document.querySelectorAll(".room-card");
+
+    cards.forEach(card => {
+        const roomNo = card.getAttribute("data-room").toLowerCase();
+        card.style.display = roomNo.includes(input) ? "block" : "none";
+    });
+}
+</script>
+
+</body>
+</html>

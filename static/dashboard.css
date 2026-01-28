@@ -1,0 +1,261 @@
+/* ================================
+   GLOBAL RESET
+================================ */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Poppins",sans-serif;
+}
+
+/* ================================
+   BODY
+================================ */
+body{
+  min-height:100vh;
+  background:#ffffff;
+  color:#1f2937;
+}
+
+/* ================================
+   DASHBOARD LAYOUT
+================================ */
+.dashboard{
+  display:flex;
+  min-height:100vh;
+}
+
+/* ================================
+   SIDEBAR (FINAL – MATCH ALL PAGES)
+================================ */
+/* ================================
+   SIDEBAR (STUDENT – MATCH ADMIN)
+================================ */
+.sidebar{
+  width:280px;
+  min-height:100vh;
+  background:linear-gradient(180deg,#8b5cf6,#d946ef);
+  padding:28px 22px;
+  display:flex;
+  flex-direction:column;
+  flex-shrink:0;
+}
+
+.sidebar h2{
+  color:#ffffff;
+  font-size:22px;
+  font-weight:700;
+  margin-bottom:28px;
+}
+
+/* REMOVE UL DEFAULT STYLE */
+.sidebar ul{
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+
+/* LIST ITEM */
+.sidebar li{
+  margin-bottom:10px;
+}
+
+/* LINKS */
+.sidebar a{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 16px;
+  border-radius:12px;
+  text-decoration:none;
+  font-size:15px;
+  color:#f5ebff;
+  transition:0.25s ease;
+}
+
+/* HOVER */
+.sidebar a:hover{
+  background:rgba(255,255,255,0.18);
+}
+
+/* ACTIVE */
+.sidebar li.active a{
+  background:rgba(255,255,255,0.28);
+  font-weight:600;
+}
+
+/* LOGOUT */
+.sidebar .logout{
+  margin-top:auto;
+  background:rgba(0,0,0,0.25);
+  color:#ffffff;
+  padding:12px 16px;
+  border-radius:12px;
+  text-decoration:none;
+}
+/* ================================
+   MAIN AREA
+================================ */
+.main{
+  flex:1;
+  padding:34px;
+}
+
+/* ================================
+   TOP BAR
+================================ */
+.topbar{
+  background:#ffffff;
+  padding:18px 24px;
+  border-radius:18px;
+  box-shadow:0 12px 26px rgba(140,90,220,0.15);
+  margin-bottom:28px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.topbar h2{
+  font-size:22px;
+  font-weight:700;
+  color:#4c1d95;
+}
+
+.notification{
+  font-size:20px;
+  cursor:pointer;
+}
+
+/* ================================
+   🔔 DUE FEES ALERT (BLINKING)
+================================ */
+.due-alert{
+  background:#fff1f2;
+  border-left:6px solid #ec4899;
+  padding:18px 20px;
+  border-radius:16px;
+  margin-bottom:28px;
+  color:#9d174d;
+  animation:blinkAlert 1.2s infinite;
+}
+
+/* Blink animation */
+@keyframes blinkAlert{
+  0%{ box-shadow:0 0 0 rgba(236,72,153,0); }
+  50%{ box-shadow:0 0 18px rgba(236,72,153,0.6); }
+  100%{ box-shadow:0 0 0 rgba(236,72,153,0); }
+}
+
+.pay-btn{
+  display:inline-block;
+  margin-top:10px;
+  padding:8px 14px;
+  background:#ec4899;
+  color:#fff;
+  border-radius:10px;
+  text-decoration:none;
+  font-weight:600;
+}
+
+/* ================================
+   CARD (COMMON)
+================================ */
+.card{
+  background:#ffffff;
+  border-radius:18px;
+  padding:22px;
+  margin-bottom:26px;
+  box-shadow:0 14px 30px rgba(140,90,220,0.12);
+}
+
+.card h3{
+  font-size:18px;
+  font-weight:700;
+  color:#5b21b6;
+  margin-bottom:16px;
+}
+
+/* ================================
+   INFO ROWS
+================================ */
+.row{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:10px;
+  font-size:14px;
+}
+
+.row span:first-child{
+  color:#6b7280;
+  font-weight:500;
+}
+
+.row span:last-child{
+  font-weight:600;
+  color:#1f2937;
+}
+
+/* ================================
+   LIST
+================================ */
+.list{
+  list-style:none;
+  padding-left:0;
+}
+
+.list li{
+  background:#f5f3ff;
+  padding:10px 14px;
+  border-radius:10px;
+  margin-bottom:8px;
+  color:#4c1d95;
+  font-weight:500;
+}
+
+/* ================================
+   ANNOUNCEMENTS
+================================ */
+.announcement-item{
+  padding:14px;
+  border-radius:14px;
+  background:#faf5ff;
+  margin-bottom:14px;
+}
+
+.announcement-item h4{
+  color:#6d28d9;
+  margin-bottom:6px;
+}
+
+.announce-meta{
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  color:#6b7280;
+  margin-top:6px;
+}
+
+.view-all{
+  display:inline-block;
+  margin-top:10px;
+  color:#7c3aed;
+  font-weight:600;
+  text-decoration:none;
+}
+
+/* ================================
+   EMPTY TEXT
+================================ */
+.empty{
+  color:#9ca3af;
+  font-size:14px;
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+@media(max-width:900px){
+  .sidebar{
+    width:230px;
+  }
+}

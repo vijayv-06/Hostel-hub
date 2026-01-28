@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<input type="checkbox" id="toggle">
+
+<div class="card">
+
+  <div class="image-area">
+      <img src="{{ url_for('static', filename='assets/side.jpeg') }}" class="side">
+    <img src="{{ url_for('static', filename='assets/overlay.jpeg') }}" class="overlay">
+  </div>
+
+  <div class="panel">
+
+    
+
+    <div class="content">
+
+      <div class="welcome">
+        <h1>Hello, Friend!</h1>
+        <p>Enter your personal details to sign in</p>
+        <label for="toggle" class="btn">Sign In</label>
+      </div>
+
+      <!-- ✅ LOGIN FORM (FIXED) -->
+      <div class="login">
+        <h2>Sign in</h2>
+
+        <form id="loginForm">
+          <input type="email" id="email" placeholder="Email" required>
+          <input type="password" id="password" placeholder="Password" required>
+
+          <p id="errorMsg" style="color:red;font-size:13px;"></p>
+
+          <button type="submit">Sign In</button>
+        </form>
+
+        <label for="toggle" class="back">← Back</label>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- ✅ JS LOAD -->
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

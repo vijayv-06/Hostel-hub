@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin | Announcements</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin_announcements.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>HostelHub</h2>
+
+        <a href="{{ url_for('admin_home') }}">🏠 Home</a>
+        <a href="{{ url_for('admin_students') }}">🧑‍🎓 Students</a>
+        <a href="{{ url_for('admin_rooms') }}">🏢 Rooms</a>
+        <a href="{{ url_for('admin_mess') }}">🍽 Mess Menu</a>
+        <a href="{{ url_for('admin_fees') }}">💰 Fees</a>
+        <a href="{{ url_for('admin_attendance') }}">📊 Attendance</a>
+        <a href="{{ url_for('admin_complaints') }}">📝 Complaints</a>
+       
+        <a href="{{ url_for('admin_messages') }}">💬 Messages</a>
+         <a href="{{ url_for('admin_announcements') }}" class="active">📢 Announcements</a>
+
+        <a href="{{ url_for('logout') }}" class="logout">🚪 Logout</a>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <!-- TOP BAR -->
+        <div class="topbar">
+            <h2>📢 Announcements</h2>
+        </div>
+
+        <!-- NEW ANNOUNCEMENT -->
+        <div class="card">
+            <h3>New Announcement</h3>
+
+            <!-- ✅ ACTION ADDED -->
+            <form method="POST" action="{{ url_for('admin_announcements') }}" class="announce-form">
+                <input
+                    type="text"
+                    name="title"
+                    placeholder="Announcement title"
+                    required
+                >
+
+                <textarea
+                    name="message"
+                    placeholder="Write announcement..."
+                    required
+                ></textarea>
+
+                <button type="submit">📢 Post</button>
+            </form>
+        </div>
+
+        <!-- ANNOUNCEMENT LIST -->
+        <div class="list-section">
+            {% for a in announcements %}
+                <div class="announce-card">
+
+                    <h4>{{ a.title }}</h4>
+                    <p>{{ a.message }}</p>
+
+                    <div class="announce-meta">
+                        <span>🕒 {{ a.created_at }}</span>
+                        <span class="likes">👍 {{ a.likes }}</span>
+                    </div>
+
+                    <!-- VIEW LIKES -->
+                    <a
+                        href="{{ url_for('admin_announcement_likes', announcement_id=a.id) }}"
+                        class="view-btn"
+                    >
+                        View Likes
+                    </a>
+
+                </div>
+            {% else %}
+                <p class="empty">No announcements yet</p>
+            {% endfor %}
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

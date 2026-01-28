@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin | Attendance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin_attendance.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>HostelHub</h2>
+        <a href="/admin/home">🏠 Home</a>
+        <a href="/admin/students">🧑‍🎓 Students</a>
+        <a href="/admin/rooms">🏢 Rooms</a>
+        <a href="/admin/mess">🍽 Mess Menu</a>
+        <a href="/admin/fees">💰 Fees</a>
+        <a href="/admin/attendance" class="active">📊 Attendance</a>
+        <a href="/admin/complaints">📝 Complaints</a>
+        <a href="/admin/messages">💬 Messages</a>
+        <a href="/admin/announcements" >📢 Announcements</a>
+        <a href="{{ url_for('logout') }}" class="logout">🚪 Logout</a>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <div class="topbar">
+            <h2>Attendance</h2>
+        </div>
+
+        <!-- FILTER BAR -->
+        <form method="GET" class="filter-bar">
+            <input type="date" name="date" value="{{ selected_date }}">
+            <input type="text" name="room" placeholder="Room No" value="{{ room_no or '' }}">
+            <button type="submit">🔍 Filter</button>
+
+            <a href="/admin/attendance/export" class="export-btn">📥 Export CSV</a>
+        </form>
+
+        <!-- SEARCH -->
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="🔍 Search Name / Dept / Year / Room"
+            class="search-box"
+            onkeyup="filterAttendance()"
+        >
+
+        <!-- ATTENDANCE FORM -->
+        <form method="POST" action="/admin/attendance/save">
+            <input type="hidden" name="date" value="{{ selected_date }}">
+
+            <div class="table-card">
+                <table id="attendanceTable">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Department</th>
+                            <th>Year</th>
+                            <th>Room</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    {% for s in students %}
+                        <tr class="{% if s.status %}locked-row{% endif %}">
+                            <td>{{ s.name }}</td>
+                            <td>{{ s.department }}</td>
+                            <td>{{ s.year }}</td>
+                            <td>{{ s.room_no }}</td>
+
+                            <td>
+                                <select
+                                    name="student_{{ s.id }}"
+                                    class="attendance-select
+                                           {% if s.status == 'PRESENT' %}present{% endif %}
+                                           {% if s.status == 'ABSENT' %}absent{% endif %}
+                                           {% if s.status %}locked{% endif %}"
+                                    {% if s.status %}disabled{% endif %}
+                                >
+                                    <option value="">--</option>
+                                    <option value="PRESENT"
+                                        {{ 'selected' if s.status=='PRESENT' }}>
+                                        PRESENT
+                                    </option>
+                                    <option value="ABSENT"
+                                        {{ 'selected' if s.status=='ABSENT' }}>
+                                        ABSENT
+                                    </option>
+                                </select>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="5" class="empty">No students found</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- SAVE BUTTON -->
+            <button
+                type="submit"
+                class="save-btn {% if students and students[0].status %}saved{% endif %}"
+                {% if students and students[0].status %}disabled{% endif %}
+            >
+                {% if students and students[0].status %}
+                    🔒 Attendance Locked
+                {% else %}
+                    💾 Save Attendance
+                {% endif %}
+            </button>
+        </form>
+
+    </div>
+</div>
+
+<script>
+function filterAttendance() {
+    const input = document.getElementById("searchInput").value.toLowerCase();
+    const rows = document.querySelectorAll("#attendanceTable tbody tr");
+
+    rows.forEach(row => {
+        row.style.display = row.innerText.toLowerCase().includes(input)
+            ? ""
+            : "none";
+    });
+}
+</script>
+
+</body>
+</html>

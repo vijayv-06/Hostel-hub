@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin | Messages</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin_messages.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>HostelHub</h2>
+        <a href="/admin/home">🏠 Home</a>
+        <a href="/admin/students">🧑‍🎓 Students</a>
+         <a href="/admin/rooms">🏢 Rooms</a>
+        <a href="/admin/mess">🍽 Mess Menu</a>
+        <a href="/admin/fees">💰 Fees</a>
+        <a href="/admin/attendance">📊 Attendance</a>
+        <a href="/admin/complaints">📝 Complaints</a>
+        <a href="/admin/messages" class="active">💬 Messages</a>
+         <a href="/admin/announcements" >📢 Announcements</a>
+        <a href="{{ url_for('logout') }}" class="logout">🚪 Logout</a>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <div class="topbar">
+            <h2>Messages</h2>
+        </div>
+
+        <div class="messages-container">
+
+            <!-- LEFT : STUDENT LIST -->
+            <div class="chat-list">
+
+                <!-- 🔍 SEARCH BOX -->
+                <div class="search-box">
+                    <input type="text"
+                           id="searchInput"
+                           placeholder="Search students...">
+                </div>
+
+                {% for c in chats %}
+                    <a href="/admin/messages/{{ c.student_id }}"
+                       class="chat-user {% if active_student_id == c.student_id %}active{% endif %}"
+                       data-name="{{ c.student_name | lower }}">
+
+                        <div class="user-name">{{ c.student_name }}</div>
+                        <div class="last-message">{{ c.last_message }}</div>
+                        <div class="time">{{ c.last_time }}</div>
+
+                    </a>
+                {% else %}
+                    <div class="empty">No messages</div>
+                {% endfor %}
+            </div>
+
+            <!-- RIGHT : CHAT BOX -->
+            <div class="chat-section">
+                {% if student %}
+                    <div class="chat-header">
+                        <h3>{{ student.name }}</h3>
+                    </div>
+
+                    <div class="chat-box">
+                        {% for m in messages %}
+                            <div class="msg {{ m.sender }}">
+                                <p>{{ m.message }}</p>
+                                <span>{{ m.created_at }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <form method="POST" class="chat-form">
+                        <input type="text" name="message"
+                               placeholder="Type message..." required>
+                        <button type="submit">Send</button>
+                    </form>
+                {% else %}
+                    <div class="no-chat">
+                        Select a student to view messages
+                    </div>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- ✅ SEARCH SCRIPT -->
+<script>
+document.getElementById("searchInput").addEventListener("keyup", function () {
+    let value = this.value.toLowerCase();
+    let users = document.querySelectorAll(".chat-user");
+
+    users.forEach(function (user) {
+        let name = user.getAttribute("data-name");
+
+        if (name.includes(value)) {
+            user.style.display = "flex";
+        } else {
+            user.style.display = "none";
+        }
+    });
+});
+</script>
+
+</body>
+</html>

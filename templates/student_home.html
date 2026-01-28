@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student | Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- ================= SIDEBAR ================= -->
+    <div class="sidebar">
+        <h2>HostelHub</h2>
+
+        <ul>  
+        <li class="active">  
+            <a href="{{ url_for('student_home') }}">🏠 Home</a>  
+        </li>  
+          
+        <li>  
+            <a href="{{ url_for('student_rooms') }}">🏢 Rooms</a>  
+        </li>  
+        <li>  
+            <a href="{{ url_for('student_mess') }}">🍽 Mess Menu</a>  
+        </li>  
+        <li>  
+            <a href="{{ url_for('student_fees') }}">💰 Fees</a>  
+        </li>  
+      
+        <li>  
+            <a href="{{ url_for('view_complaints') }}">📝 Complaints</a>  
+        </li>  
+        <li>  
+            <a href="{{ url_for('student_messages') }}">💬 Messages</a>  
+
+        </li>  
+        <li>  
+            <a href="{{ url_for('student_announcements') }}">📢 Announcements</a>  
+            
+        </li>  
+    </ul>  
+
+        <a class="logout" href="{{ url_for('logout') }}">🚪 Logout</a>
+    
+    </div>
+
+    <!-- ================= MAIN ================= -->
+    <div class="main">
+
+        <!-- TOP BAR -->
+        <div class="topbar">
+            <h2>Welcome, {{ student.name }}</h2>
+            
+        </div>
+
+        <!-- ================= 🔔 FEES DUE ALERT ================= -->
+        {% if due %}
+        <div class="due-alert">
+            <strong>⚠ Fees Due Alert</strong><br>
+            Pending Amount: <b>₹ {{ due.pending_amount }}</b><br>
+            Due Date: <b>{{ due.due_last_date }}</b><br>
+
+            <a href="/student/fees" class="pay-btn">
+                View / Pay Fees →
+            </a>
+        </div>
+        {% endif %}
+
+        <!-- ================= STUDENT INFO ================= -->
+        <div class="card">
+            <h3>👤 Student Details</h3>
+
+            <div class="row"><span>Name</span><span>{{ student.name }}</span></div>
+            <div class="row"><span>Register No</span><span>{{ student.register_no }}</span></div>
+            <div class="row"><span>Department</span><span>{{ student.department }}</span></div>
+            <div class="row"><span>Year</span><span>{{ student.year }}</span></div>
+            <div class="row"><span>Room No</span><span>{{ student.room_no }}</span></div>
+            <div class="row"><span>Email</span><span>{{ student.email }}</span></div>
+        </div>
+
+        <!-- ================= ROOM MATES ================= -->
+        <div class="card">
+            <h3>🏠 Room Mates</h3>
+
+            {% if room_mates %}
+                <ul class="list">
+                    {% for r in room_mates %}
+                        <li>{{ r.name }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="empty">No room mates</p>
+            {% endif %}
+        </div>
+
+        <!-- ================= 📢 RECENT ANNOUNCEMENTS ================= -->
+         <div class="card">
+              <h3>📢 Recent Announcements</h3>
+
+             {% for a in announcements %}
+                 <div class="announcement-item">
+                     <h4>{{ a.title }}</h4>
+                      <p>{{ a.message }}</p>
+
+                 <div class="announce-meta">
+                    <span>🕒 {{ a.created_at }}</span>
+                    <span>👍 {{ a.likes }}</span>
+                </div>
+               </div>
+             {% else %}
+                 <p class="empty">No announcements yet</p>
+            {% endfor %}
+
+            <a href="/student/announcements" class="view-all">
+                  View All Announcements →
+             </a>
+        </div>
+
+        <!-- ================= RECENT COMPLAINT ================= -->
+        <div class="card">
+            <h3>📝 Latest Complaint</h3>
+
+            {% if recent_complaint %}
+                <p><b>From:</b> {{ recent_complaint.student_name }}</p>
+                <p><b>Status:</b> {{ recent_complaint.status }}</p>
+                <p>{{ recent_complaint.complaint_text }}</p>
+                <small>🕒 {{ recent_complaint.created_at }}</small>
+            {% else %}
+                <p class="empty">No complaints yet</p>
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

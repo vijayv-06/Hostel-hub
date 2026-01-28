@@ -1,0 +1,209 @@
+/* =====================
+   RESET
+===================== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Poppins", sans-serif;
+}
+
+/* =====================
+   LAYOUT
+===================== */
+body{
+  background:#ffffff;
+}
+
+.dashboard{
+  display:flex;
+  min-height:100vh;
+}
+
+/* =====================
+   SIDEBAR (MATCHED WITH MESS MENU)
+===================== */
+/* ================================
+   SIDEBAR (FIXED – NO WHITE ACTIVE)
+================================ */
+.sidebar{
+  width:260px;
+  min-height:100vh;
+  background:linear-gradient(180deg,#8b5cf6,#d946ef);
+  padding:26px 22px;
+  color:#ffffff;
+  display:flex;
+  flex-direction:column;
+}
+
+.sidebar h2{
+  font-size:22px;
+  font-weight:700;
+  margin-bottom:34px;
+  color:#ffffff;
+}
+
+/* NORMAL LINKS */
+.sidebar a{
+  text-decoration:none;
+  color:#f5ebff;
+  padding:12px 16px;
+  border-radius:12px;
+  margin-bottom:10px;
+  font-size:15px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  transition:0.25s ease;
+}
+
+/* HOVER */
+.sidebar a:hover{
+  background:rgba(0,0,0,0.18);
+}
+
+/* ACTIVE (NO WHITE – PURPLE TONE) */
+.sidebar a.active{
+  background:linear-gradient(
+    90deg,
+    rgba(255,255,255,0.18),
+    rgba(255,255,255,0.06)
+  );
+  font-weight:600;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,0.15);
+}
+
+/* LOGOUT */
+.sidebar .logout{
+  margin-top:auto;
+  background:rgba(0,0,0,0.25);
+}
+
+/* =====================
+   MAIN
+===================== */
+.main{
+  flex:1;
+  padding:32px 40px;
+  background:#ffffff;
+}
+
+/* =====================
+   TOP BAR
+===================== */
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:22px;
+}
+
+.topbar h2{
+  font-size:24px;
+  font-weight:700;
+  color:#6d28d9;
+}
+
+.notification{
+  font-size:20px;
+}
+
+/* =====================
+   ALERT
+===================== */
+.due-alert{
+  background:#fdf2f8;
+  border-left:5px solid #ec4899;
+  padding:16px 18px;
+  border-radius:14px;
+  margin-bottom:22px;
+  color:#9d174d;
+  font-size:14px;
+}
+
+/* =====================
+   DOWNLOAD
+===================== */
+.download-btn{
+  background:#ede9fe;
+  color:#6d28d9;
+  padding:11px 18px;
+  border-radius:14px;
+  font-size:14px;
+  font-weight:600;
+  text-decoration:none;
+}
+
+.download-btn:hover{
+  background:#ddd6fe;
+}
+
+/* =====================
+   FEES CARD
+===================== */
+.fees-card{
+  background:#ffffff;
+  border-radius:22px;
+  padding:28px;
+  max-width:560px;
+  box-shadow:0 14px 35px rgba(0,0,0,0.08);
+}
+
+/* =====================
+   ROWS (COLOURED – NOT BLACK)
+===================== */
+.row{
+  display:flex;
+  justify-content:space-between;
+  padding:13px 0;
+  border-bottom:1px solid #f3f4f6;
+  font-size:14px;
+}
+
+.row:last-child{
+  border-bottom:none;
+}
+
+/* LABEL */
+.row span:first-child{
+  font-weight:500;
+  color:#6b7280;
+}
+
+/* VALUE – DIFFERENT COLOURS */
+.row:nth-child(1) span:last-child{ color:#7c3aed; } /* Name */
+.row:nth-child(2) span:last-child{ color:#2563eb; } /* Dept */
+.row:nth-child(3) span:last-child{ color:#0f766e; } /* Year */
+.row:nth-child(4) span:last-child{ color:#9333ea; } /* Status */
+.row:nth-child(5) span:last-child{ color:#ca8a04; } /* Total */
+.row:nth-child(6) span:last-child{ color:#16a34a; } /* Paid */
+.row:nth-child(7) span:last-child{ color:#dc2626; } /* Pending */
+.row:nth-child(8) span:last-child{ color:#4b5563; } /* Last Paid */
+.row:nth-child(9) span:last-child{ color:#be185d; } /* Due Date */
+
+/* =====================
+   STATUS BADGE
+===================== */
+.status{
+  font-weight:600;
+}
+
+.status.paid{ color:#16a34a; }
+.status.pending{ color:#dc2626; }
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media(max-width:900px){
+  .sidebar{
+    width:210px;
+  }
+
+  .main{
+    padding:22px;
+  }
+
+  .fees-card{
+    max-width:100%;
+  }
+}

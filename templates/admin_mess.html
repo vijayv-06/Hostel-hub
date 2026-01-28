@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin | Mess Menu</title>
+
+    <!-- PAGE SPECIFIC CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin_mess.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>HostelHub</h2>
+
+        <a href="/admin/home">🏠 Home</a>
+        <a href="/admin/students">🧑‍🎓 Students</a>
+         <a href="/admin/rooms">🏢 Rooms</a>
+        <a href="/admin/mess" class="active">🍽 Mess Menu</a>
+        <a href="/admin/fees">💰 Fees</a>
+        <a href="/admin/attendance">📊 Attendance</a>
+        <a href="/admin/complaints">📝 Complaints</a>
+        <a href="/admin/messages">💬 Messages</a>
+         <a href="/admin/announcements" >📢 Announcements</a>
+
+        <a href="{{ url_for('logout') }}" class="logout">🚪 Logout</a>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <div class="topbar">
+            <h2>Mess Menu</h2>
+        </div>
+
+        <!-- ================= MESS TABLE ================= -->
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Day</th>
+                        <th>Breakfast</th>
+                        <th>Lunch</th>
+                        <th>Snacks</th>
+                        <th>Dinner</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                {% for m in menus %}
+                    <tr>
+                        <td>{{ m.day }}</td>
+
+                        <!-- INLINE EDIT FORM -->
+                        <td colspan="6">
+                            <form action="/admin/mess/edit/{{ m.id }}"
+                                  method="POST"
+                                  class="edit-form">
+
+                                <input type="text" name="breakfast" value="{{ m.breakfast }}" required>
+                                <input type="text" name="lunch" value="{{ m.lunch }}" required>
+                                <input type="text" name="snacks" value="{{ m.snacks }}" required>
+                                <input type="text" name="dinner" value="{{ m.dinner }}" required>
+
+                                <button type="submit">💾 Save</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="empty">No mess menu found</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ================= ADD MESS ================= -->
+        <div class="table-card" style="margin-top:30px;">
+            <h3>Add New Day Menu</h3>
+              <!-- ✅ FORM OPEN -->
+         <form action="/admin/mess/add" method="POST" class="mess-form">
+            
+                <select name="day" required>
+                    <option value="">Select Day</option>
+                     <option value="Monday">Monday</option>
+                    <option value="Tuesday">Tuesday</option>
+                     <option value="Wednesday">Wednesday</option>
+                     <option value="Thursday">Thursday</option>
+                    <option value="Friday">Friday</option>
+                    <option value="Saturday">Saturday</option>
+                    <option value="Sunday">Sunday</option>
+                </select>
+               
+                <input type="text" name="breakfast" placeholder="Breakfast" required>
+                <input type="text" name="lunch" placeholder="Lunch" required>
+                <input type="text" name="snacks" placeholder="Snacks" required>
+                <input type="text" name="dinner" placeholder="Dinner" required>
+
+                <button type="submit">➕ Add Menu</button>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

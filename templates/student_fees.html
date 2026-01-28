@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Fees</title>
+
+    <!-- ONLY ONE CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='fees.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- ========== SIDEBAR ========== -->
+    <div class="sidebar">
+        <h2>HostelHub</h2>
+
+        <a href="/student/home">🏠 Home</a>
+        <a href="/student/rooms">🏢 Rooms</a>
+        <a href="/student/mess">🍽 Mess Menu</a>
+        <a href="/student/fees" class="active">💰 Fees</a>
+        <a href="/student/complaints">📝 Complaints</a>
+        <a href="/student/messages">💬 Messages</a>
+        <a href="/student/announcements">📢 Announcements</a>
+
+        <a class="logout" href="{{ url_for('logout') }}">🚪 Logout</a>
+    </div>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <div class="main">
+
+        <!-- TOP BAR -->
+        <div class="topbar">
+            <h2>Fees Details</h2>
+           
+        </div>
+
+        <!-- ⚠️ DUE REMINDER -->
+        {% if fees.due_alert %}
+        <div class="due-alert">
+            ⚠️ <b>Fees Due Reminder</b><br>
+            Your fees payment is pending.<br>
+            Due date: <b>{{ fees.due_last_date }}</b>
+        </div>
+        {% endif %}
+
+        <!-- ⬇ DOWNLOAD BUTTON -->
+        <div style="text-align:right; margin-bottom:15px;">
+            <a href="{{ url_for('student_fees_download') }}" class="download-btn">
+                ⬇ Download Fees (Excel)
+            </a>
+        </div>
+
+        <!-- ===== FEES CARD ===== -->
+        <div class="fees-card">
+
+            <div class="row">
+                <span>Name</span>
+                <span>{{ fees.student_name }}</span>
+            </div>
+
+            <div class="row">
+                <span>Department</span>
+                <span>{{ fees.department }}</span>
+            </div>
+
+            <div class="row">
+                <span>Year</span>
+                <span>{{ fees.year }}</span>
+            </div>
+
+            <div class="row">
+                <span>Status</span>
+                <span class="status {{ fees.status|lower }}">
+                    {{ fees.status }}
+                </span>
+            </div>
+
+            <div class="row">
+                <span>Total Fees</span>
+                <span>₹ {{ fees.total_fees }}</span>
+            </div>
+
+            <div class="row">
+                <span>Paid Amount</span>
+                <span class="paid">₹ {{ fees.paid }}</span>
+            </div>
+
+            <div class="row">
+                <span>Pending Amount</span>
+                <span class="pending">₹ {{ fees.pending }}</span>
+            </div>
+
+            <div class="row">
+                <span>Last Paid Date</span>
+                <span>{{ fees.last_paid_date or "—" }}</span>
+            </div>
+
+            <div class="row">
+                <span>Due Last Date</span>
+                <span class="due">{{ fees.due_last_date or "—" }}</span>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
